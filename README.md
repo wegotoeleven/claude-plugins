@@ -1,12 +1,12 @@
 # claude-plugins
 
-A personal Claude Code plugin marketplace of skills for session management, repository documentation, and blog publishing.
+A personal Claude Code plugin marketplace of skills for Claude Code quality-of-life, repository documentation, and blog publishing.
 
 ## What is this?
 
 This repository is a Claude Code plugin marketplace, registered at `.claude-plugin/marketplace.json`. It bundles three plugins, each a self-contained set of skills:
 
-- **cc-plus** — quality-of-life enhancements for Claude Code itself: listing, deleting and migrating session history, and re-explaining a response in plain terms.
+- **cc-plus** — quality-of-life enhancements for Claude Code itself: re-explaining a response in plain terms.
 - **repo-kit** — skills for fleshing out and maintaining git repositories: generating `README.md` and `AGENTS.md` files, and tidying bash scripts to a house style.
 - **blog-kit** — turns rough notes into a finished blog post and publishes it to a Hugo blog repo.
 
@@ -19,7 +19,7 @@ To package a set of personal Claude Code workflows as installable plugins, rathe
 Prerequisites:
 
 - [Claude Code](https://claude.ai/code) CLI installed and authenticated.
-- Git to clone the marketplace; Python 3 for the session-management scripts (standard library only).
+- Git to clone the marketplace.
 
 Clone the repository and start Claude Code:
 
@@ -65,20 +65,12 @@ Each skill is invoked as a slash command scoped to its plugin, e.g. `/<plugin>:<
 
 | Skill | Description |
 |---|---|
-| `delete-session` | Selectively delete Claude Code session history files from disk |
-| `list-sessions` | List every Claude Code session on this machine with the full path to its transcript |
 | `hol-up` | Re-explain the last response in plain terms, optionally tailored to a named audience |
-| `migrate-session` | Copy a session's history into a different project directory so it shows up in `/resume` |
 
 ```text
-/cc-plus:delete-session
 /cc-plus:hol-up
 /cc-plus:hol-up for my manager
-/cc-plus:list-sessions
-/cc-plus:migrate-session
 ```
-
-Session scripts read data under `~/.claude/`. Deletion previews the affected files and asks for confirmation before permanently removing them. Migration copies history into the current project, preserves the source, and can overwrite matching destination files; do not migrate the live session running the skill.
 
 ### repo-kit
 
