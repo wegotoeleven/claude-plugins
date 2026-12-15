@@ -5,6 +5,7 @@ user-invocable: true
 argument-hint: "[repo-path] [license, e.g. mit | apache-2.0 | gpl-3.0 | none]"
 allowed-tools:
   - Bash(curl -fsS https://api.github.com/*)
+  - Bash(curl -fsS https://raw.githubusercontent.com/github/gitignore/*)
   - Bash(git *)
   - Read
   - Write
@@ -80,7 +81,10 @@ For **None**, write no file. Tell the user that GitHub treats a public repositor
    curl -fsS https://api.github.com/gitignore/templates/<Name>
    ```
    Names are case-sensitive: `Python`, `Node`, `Go`, `Rust`, `Ruby`, `Terraform`, `VisualStudio`. The `source` field holds the text.
-2. Always include `macOS` as well. Add `Linux` or `Windows` only if the repository shows signs of them.
+2. Always include `macOS` as well. Add `Linux` or `Windows` only if the repository shows signs of them. These are operating-system templates, and the API doesn't serve them. Fetch them as plain text from GitHub's template repository instead:
+   ```bash
+   curl -fsS https://raw.githubusercontent.com/github/gitignore/main/Global/<Name>.gitignore
+   ```
 3. Treat a missing template as a normal case: shell scripts and Dockerfiles have none. Skip it.
 4. If there's no `.gitignore`, write one from the templates. Put each template under a `# <Name>` heading, and add a final section with anything specific to this repository, such as `.env`.
 5. If a `.gitignore` already exists, keep every line of it. Append only patterns that aren't already present, under a `# Added by repo-forge` heading, and show the user what you added.
