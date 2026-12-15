@@ -7,7 +7,7 @@ A personal Claude Code plugin marketplace of skills for Claude Code quality-of-l
 This repository is a Claude Code plugin marketplace, registered at `.claude-plugin/marketplace.json`. It bundles three plugins, each a self-contained set of skills:
 
 - **cc-plus** — quality-of-life enhancements for Claude Code itself: re-explaining a response in plain terms.
-- **repo-kit** — skills for fleshing out and maintaining git repositories: generating `README.md` and `AGENTS.md` files, and tidying bash scripts to a house style.
+- **repo-kit** — skills for fleshing out and maintaining git repositories: setting a repository up for GitHub with a license and `.gitignore`, generating `README.md` and `AGENTS.md` files, and tidying bash scripts to a house style.
 - **blog-kit** — turns rough notes into a finished blog post and publishes it to a Hugo blog repo.
 
 ## Why does it exist?
@@ -79,6 +79,7 @@ Each skill is invoked as a slash command scoped to its plugin, e.g. `/<plugin>:<
 | `agents-forge` | Generates an `AGENTS.md` with operational instructions for AI coding agents |
 | `bash-tidy` | Refactors a bash script to conform to a house style guide based on the Google Shell Style Guide |
 | `readme-forge` | Analyses a git repository and writes a `README.md` that conforms to common GitHub conventions |
+| `repo-forge` | Sets a repository up for GitHub: a `LICENSE` chosen for what you need, a `.gitignore` for its stack, the README and AGENTS.md (through the two forge skills), and optionally the remote |
 
 ```text
 /repo-kit:agents-forge
@@ -86,6 +87,8 @@ Each skill is invoked as a slash command scoped to its plugin, e.g. `/<plugin>:<
 /repo-kit:bash-tidy path/to/script.sh
 /repo-kit:readme-forge
 /repo-kit:readme-forge path/to/repo
+/repo-kit:repo-forge
+/repo-kit:repo-forge path/to/repo mit
 ```
 
 ### blog-kit
