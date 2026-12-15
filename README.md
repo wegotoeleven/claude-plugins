@@ -105,4 +105,4 @@ Each skill is invoked as a slash command scoped to its plugin, e.g. `/<plugin>:<
 
 ## License
 
-No license is specified.
+Distributed under the MIT License. See [LICENSE](LICENSE) for details.

@@ -2,6 +2,7 @@
   "name": "repo-kit",
   "version": "1.2.1",
   "description": "A collection of skills for fleshing out and maintaining git repositories",
+  "license": "MIT",
   "author": {
     "name": "wegotoeleven",
     "email": "me@wegotoeleven.xyz"
