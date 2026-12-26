@@ -27,6 +27,13 @@
       "category": "productivity",
       "source": "./blog-kit",
       "homepage": "https://github.com/wegotoeleven/claude-plugins"
+    },
+    {
+      "name": "statusline",
+      "description": "A status line showing the model, context use and rate limits",
+      "category": "development",
+      "source": "./statusline",
+      "homepage": "https://github.com/wegotoeleven/claude-plugins"
     }
   ]
 }
