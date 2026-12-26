@@ -4,11 +4,12 @@ A personal Claude Code plugin marketplace of skills for Claude Code quality-of-l
 
 ## What is this?
 
-This repository is a Claude Code plugin marketplace, registered at `.claude-plugin/marketplace.json`. It bundles three plugins, each a self-contained set of skills:
+This repository is a Claude Code plugin marketplace, registered at `.claude-plugin/marketplace.json`. It bundles four plugins. The first three are sets of skills; the last is a mod, which changes the Claude Code interface:
 
 - **cc-plus** — quality-of-life enhancements for Claude Code itself: re-explaining a response in plain terms.
 - **repo-kit** — skills for fleshing out and maintaining git repositories: setting a repository up for GitHub with a license and `.gitignore`, generating `README.md` and `AGENTS.md` files, and tidying bash scripts to a house style.
 - **blog-kit** — turns rough notes into a finished blog post and publishes it to a Hugo blog repo.
+- **statusline** — a status line showing the model, context use, and rate limits.
 
 ## Why does it exist?
 
@@ -36,6 +37,7 @@ Inside Claude Code, register the local marketplace and install the plugins you n
 /plugin install cc-plus@wegotoeleven-claude-plugins
 /plugin install repo-kit@wegotoeleven-claude-plugins
 /plugin install blog-kit@wegotoeleven-claude-plugins
+/plugin install statusline@wegotoeleven-claude-plugins
 /reload-plugins
 ```
 
@@ -102,6 +104,20 @@ Each skill is invoked as a slash command scoped to its plugin, e.g. `/<plugin>:<
 ```
 
 `write-post` targets the author's `wegotoeleven/blog` repository and requires Git access to it. It asks for approval before committing and pushing to `main`, which triggers deployment. Hugo is optional for local build verification.
+
+### statusline
+
+Draws a line under the prompt, with no command to run and no `statusLine` setting needed:
+
+```text
+Opus 5.6 (200k context) | [████░░░░░░] 42% | [████████░░] 5h  [██████░░░░] 7d
+```
+
+- On a narrow terminal, such as a phone in portrait, it drops the context size and shortens the bars, then swaps the bars for coloured percentages.
+- The context bar turns amber at 50% and red at 75%.
+- The 5-hour and 7-day bars are coloured by pace: how far usage is ahead of the time elapsed in that window. At 95% or more they are always red. They are hidden when Claude Code reports no rate limits.
+
+It draws in the terminal only, and was tested on Claude Code 2.1.358. Output from an existing `statusLine` command still shows beneath it.
 
 ## License
 

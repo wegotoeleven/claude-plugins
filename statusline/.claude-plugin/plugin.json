@@ -1,0 +1,11 @@
+{
+  "name": "statusline",
+  "version": "1.0.0",
+  "description": "A status line showing the model, context use and rate limits",
+  "license": "MIT",
+  "author": {
+    "name": "wegotoeleven",
+    "email": "me@wegotoeleven.xyz"
+  },
+  "keywords": ["statusline", "context", "rate-limits", "usage", "mod"]
+}

@@ -20,10 +20,12 @@ Then register this checkout as a marketplace and install the plugin being change
 
 ## Dev Environment Tips
 
-Each top-level directory (`cc-plus`, `repo-kit`, `blog-kit`) is a plugin containing:
+Each top-level directory (`cc-plus`, `repo-kit`, `blog-kit`, `statusline`) is a plugin containing:
 
 - `.claude-plugin/plugin.json` — `name`, `version`, `description`, `author`, `keywords`.
 - `skills/<skill-name>/SKILL.md` — one directory per skill: YAML frontmatter followed by the skill's instructions. A skill may also ship a `scripts/` directory.
+
+`statusline` has no skills. It is a mod: `hooks/hooks.json` names the hooks module `hooks/register.tsx`, and its tests are in `tests/`.
 
 Keep shared helpers inside their owning plugin so they stay available once installed.
 
@@ -37,7 +39,14 @@ No linter or formatter configuration is present. Follow the existing Markdown, J
 
 ## Testing Instructions
 
-No automated tests or CI. Reload after edits and invoke the changed skill to confirm its documented behavior before considering a skill change complete. For example, after changing `hol-up`, give Claude a prompt to answer, then run:
+There is no CI. `statusline` has automated tests; after changing it, run:
+
+```bash
+claude plugin validate statusline
+claude plugin test statusline
+```
+
+The skills have no automated tests. Reload after edits and invoke the changed skill to confirm its documented behavior before considering a skill change complete. For example, after changing `hol-up`, give Claude a prompt to answer, then run:
 
 ```text
 /reload-plugins
